@@ -3,14 +3,28 @@ static class SeatConflicts
     // Условие: README.md, пункт 1.
     public static int CountConflicts(int[,] seats)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        return Conflicts(seats).Length;
     }
 
     // Условие: README.md, пункт 2.
     public static string[] Conflicts(int[,] seats)
     {
-        // TODO: напишите решение здесь
-        return new string[0];
+        int rows = seats.GetLength(0);
+        int cols = seats.GetLength(1);
+        var found = new List<string>();
+        for (int r = 0; r < rows; r++)
+        {
+            for (int c = 0; c < cols; c++)
+            {
+                int team = seats[r, c];
+                if (team == 0)
+                    continue;
+                if (c + 1 < cols && seats[r, c + 1] == team)
+                    found.Add($"команда {team}: ряд {r + 1} место {c + 1} и ряд {r + 1} место {c + 2}");
+                if (r + 1 < rows && seats[r + 1, c] == team)
+                    found.Add($"команда {team}: ряд {r + 1} место {c + 1} и ряд {r + 2} место {c + 1}");
+            }
+        }
+        return found.ToArray();
     }
 }
